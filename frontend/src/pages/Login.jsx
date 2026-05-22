@@ -37,6 +37,7 @@ export default function Login() {
           </div>
           <h1 className="text-gradient" style={{ fontSize: 32, fontWeight: 900, marginBottom: 8 }}>CareerPilot</h1>
           <p style={{ color: 'var(--text3)', fontSize: 14 }}>The Next-Gen AI Career Intelligence Platform</p>
+          <p className="text-xs text-indigo-400 font-semibold mt-2 tracking-wide uppercase">Tailwind CSS Active</p>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>

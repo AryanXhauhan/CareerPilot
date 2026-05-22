@@ -1,6 +1,6 @@
 const express = require('express');
 const multer = require('multer');
-const pdf = require('pdf-parse');
+const { PDFParse } = require('pdf-parse');
 const mammoth = require('mammoth');
 const { v4: uuidv4 } = require('uuid');
 const { run, get, all } = require('../db/database');
@@ -43,7 +43,8 @@ router.post('/upload-file', authMiddleware, upload.single('resume'), async (req,
 
     try {
       if (mimetype === 'application/pdf' || ext === '.pdf') {
-        const data = await pdf(req.file.buffer);
+        const parser = new PDFParse({ data: req.file.buffer });
+        const data = await parser.getText();
         extractedText = data.text;
       } else if (mimetype.includes('word') || ext === '.docx') {
         const result = await mammoth.extractRawText({ buffer: req.file.buffer });

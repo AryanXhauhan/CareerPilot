@@ -81,7 +81,7 @@ router.get('/career-paths', authMiddleware, (req, res) => {
   try {
     const userSkills = all('SELECT us.skill_id, us.proficiency, s.category FROM user_skills us JOIN skills s ON s.id=us.skill_id WHERE us.user_id = ?', [req.user.id]);
     const allJobs = all('SELECT * FROM jobs');
-    const allJobSkills = all('SELECT * FROM job_skills');
+    const allJobSkills = [];
     const allSkills = all('SELECT * FROM skills');
     const paths = predictCareerPaths(userSkills, allJobs, allJobSkills, allSkills);
     res.json(paths);

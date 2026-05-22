@@ -51,11 +51,14 @@ export default function Profile() {
     setAiLoading(true);
     try {
       for (const s of parsedSkills) {
-        await api.post('/users/skills', { skillId: s.id, proficiency: 3 });
+        await api.post('/users/skills', { skill_id: s.id, proficiency: 3, years_experience: s.years_experience || 0 });
       }
       fetchProfile();
       alert("Skills synced to profile!");
-    } catch (e) { console.error(e); }
+    } catch (e) {
+      console.error(e);
+      alert("Failed to sync skills: " + (e.response?.data?.error || e.message));
+    }
     setAiLoading(false);
   };
 

@@ -24,6 +24,13 @@ const analyticsRoutes = require('./routes/analytics');
 const resumeRoutes = require('./routes/resumes');
 
 const app = express();
+app.use((req, res, next) => {
+  // Content Security Policy to allow self and localhost dev server connections
+  res.setHeader('Content-Security-Policy', "default-src 'self'; connect-src 'self' http://localhost:5001; script-src 'self' 'unsafe-inline' http://localhost:5173; style-src 'self' 'unsafe-inline' http://localhost:5173; img-src 'self' data:;");
+  next();
+});
+// Serve well-known files for Chrome DevTools integration
+app.use('/.well-known', express.static(path.join(__dirname, '.well-known')));
 const PORT = process.env.PORT || 5001;
 
 // ─── PRODUCTION HARDENING ───────────────────────────────────────────────────

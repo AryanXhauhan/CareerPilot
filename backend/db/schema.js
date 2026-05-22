@@ -14,6 +14,9 @@ async function initSchema() {
       location TEXT,
       title TEXT,
       bio TEXT,
+      experience_years INTEGER DEFAULT 0,
+      education TEXT,
+      goal TEXT,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
 
